@@ -3,192 +3,560 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biostatistics &amp; Data Science Portfolio – Lucas VHH TRAN</title>
-    <meta name="description" content="Lucas VHH TRAN — Biomarker Biostatistician &amp; Data Scientist">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <title>Lucas VHH TRAN — Biostatistics &amp; Bioinformatics</title>
+    <meta name="description" content="Lucas VHH TRAN — Biomarker Biostatistician and Bioinformatician. R packages, Quarto handbooks, and multi-omics research.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        .display-font { font-family: 'Playfair Display', serif; }
-        .code-font { font-family: 'JetBrains Mono', monospace; }
-        .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
+        :root {
+            --bg: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --text: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #1d4ed8;
+            --accent-hover: #1e40af;
+            --accent-soft: #eff6ff;
+            --teal: #0f766e;
+            --teal-soft: #f0fdfa;
+            --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-hover: 0 6px 20px rgba(15, 23, 42, 0.08);
+        }
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --bg-surface: #1e293b;
+            --bg-subtle: #162033;
+            --text: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --accent: #60a5fa;
+            --accent-hover: #93c5fd;
+            --accent-soft: rgba(96, 165, 250, 0.14);
+            --teal: #2dd4bf;
+            --teal-soft: rgba(45, 212, 191, 0.14);
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            min-height: 100vh;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { color: var(--accent-hover); text-decoration: underline; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .brand {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .brand:hover { text-decoration: none; color: var(--accent); }
+        nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        nav a {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+        nav a:hover, nav a.active { color: var(--accent); text-decoration: none; }
+        .theme-btn {
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .theme-btn:hover { border-color: var(--accent); color: var(--text); }
+
+        .hero { padding: 56px 0 40px; }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 0.7fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.4rem;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        .hero-role {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 24px;
+            max-width: 620px;
+        }
+        .stats {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+            padding: 16px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .stat-value { font-size: 1.4rem; font-weight: 700; color: var(--text); }
+        .stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+        .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .btn:hover { text-decoration: none; }
+        .btn-primary { background: var(--accent); color: #ffffff; }
+        .btn-primary:hover { background: var(--accent-hover); color: #ffffff; }
+        .btn-outline { background: var(--bg-surface); color: var(--text); border: 1px solid var(--border); }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        .hero-photo { display: flex; justify-content: center; }
+        .hero-photo img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border);
+        }
+
+        section { padding: 36px 0; }
+        h2.section-heading {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.75rem;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .section-header h2.section-heading { margin-bottom: 0; }
+        .section-link { font-size: 0.9rem; font-weight: 500; }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .card:hover { box-shadow: var(--shadow-hover); border-color: var(--accent); }
+        .tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        .tag-book { background: var(--teal-soft); color: var(--teal); }
+        .card h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        .pkg-name { font-family: 'JetBrains Mono', monospace; font-size: 0.98rem; }
+        .card p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 14px; }
+        .card-links { display: flex; gap: 16px; font-size: 0.86rem; font-weight: 500; }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 16px;
+        }
+        .skill-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .skill-box h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+        .skill-box p { font-size: 0.86rem; color: var(--text-secondary); }
+
+        .timeline { display: grid; gap: 16px; }
+        .timeline-row {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 18px 20px;
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 20px;
+        }
+        .timeline-date { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; padding-top: 2px; }
+        .timeline-body h3 { font-size: 1rem; font-weight: 600; margin-bottom: 2px; }
+        .timeline-org { font-size: 0.88rem; color: var(--accent); font-weight: 500; margin-bottom: 6px; }
+        .timeline-body p { font-size: 0.9rem; color: var(--text-secondary); }
+
+        .contact-bar {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .contact-links { display: flex; gap: 20px; flex-wrap: wrap; font-weight: 500; font-size: 0.94rem; }
+
+        footer {
+            margin-top: 32px;
+            border-top: 1px solid var(--border);
+            padding: 24px 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: left; }
+            .hero-photo { order: -1; justify-content: flex-start; }
+            .hero-photo img { width: 150px; height: 150px; }
+            .timeline-row { grid-template-columns: 1fr; gap: 4px; }
+        }
     </style>
 </head>
 <body>
-    <div class="scroll-progress"></div>
-    <canvas id="particles-canvas"></canvas>
-
-    <header class="site-header">
+    <header>
         <div class="nav-inner">
-            <a href="index.html" class="nav-brand">Lucas VHH TRAN</a>
-            <nav class="nav-links">
+            <a href="index.html" class="brand">Lucas VHH TRAN</a>
+            <nav>
                 <a href="index.html" class="active">Portfolio</a>
                 <a href="projects.html">Projects</a>
                 <a href="blog.html">Blog</a>
-                <a href="CVLucasTRAN.pdf" target="_blank">CV</a>
-                <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle light/dark theme"></button>
+                <a href="CVLucasTRAN.pdf" target="_blank" rel="noopener">CV</a>
+                <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Dark</button>
             </nav>
         </div>
     </header>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-grid">
-            <div class="hero-card card-tilt">
-                <div class="floating" style="position:absolute;top:20px;left:20px;font-size:2rem;opacity:0.6">📈</div>
-                <div class="floating" style="position:absolute;top:30px;right:30px;font-size:1.5rem;opacity:0.4;animation-delay:-2s">🔬</div>
-                <div class="floating" style="position:absolute;bottom:20px;right:40%;font-size:1.2rem;opacity:0.3;animation-delay:-4s">💡</div>
-                <h1>Biomarker Biostatistician &amp; Data Scientist</h1>
-                <div class="subtitle">Transforming Medical Data into Clinical Insights</div>
-                <p>With over 10 years of experience, I specialize in biostatistics and bioinformatics, with a focus on biomarker discovery using multi-omics datasets. At CK-CARE, I contribute to data management and the development of advanced analysis pipelines.</p>
-                <div class="metrics">
-                    <div class="metric"><div class="value">48</div><div class="label">GitHub Repos</div></div>
-                    <div class="metric"><div class="value">10+</div><div class="label">Years Exp</div></div>
-                    <div class="metric"><div class="value">37</div><div class="label">Public Projects</div></div>
+    <main class="container">
+        <section class="hero">
+            <div class="hero-grid">
+                <div>
+                    <h1>Lucas VHH TRAN</h1>
+                    <div class="hero-role">Biomarker Biostatistician &amp; Bioinformatician</div>
+                    <p>Biostatistician and bioinformatician with over 10 years of experience in clinical biomarker discovery, multi-omics analysis (transcriptomics, proteomics, cytometry), and R software development. Currently at CK-CARE in Switzerland.</p>
+                    <div class="stats">
+                        <div>
+                            <div class="stat-value">40</div>
+                            <div class="stat-label">Public Repos</div>
+                        </div>
+                        <div>
+                            <div class="stat-value">10+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div>
+                            <div class="stat-value">12+</div>
+                            <div class="stat-label">R Packages &amp; Books</div>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <a href="projects.html" class="btn btn-primary">Browse Projects</a>
+                        <a href="CVLucasTRAN.pdf" download class="btn btn-outline">Download CV</a>
+                        <a href="https://github.com/vanhungtran" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+                    </div>
                 </div>
-                <div class="btn-group">
-                    <a href="CVLucasTRAN.pdf" download class="btn btn-primary">📄 Download CV</a>
-                    <a href="projects.html" class="btn btn-outline">View Projects</a>
+                <div class="hero-photo">
+                    <img src="profile-photo2.png" alt="Lucas VHH TRAN">
                 </div>
             </div>
-            <div class="hero-image">
-                <img src="profile-photo2.png" alt="Lucas VHH TRAN">
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Skills -->
-    <h2 class="section-title">Technical Skills</h2>
-    <div class="skills-grid">
-        <div class="skill-item"><div class="icon">📊</div><h4>R / Bioconductor</h4><p>Primary language</p></div>
-        <div class="skill-item"><div class="icon">🐍</div><h4>Python</h4><p>ML & pipelines</p></div>
-        <div class="skill-item"><div class="icon">🧬</div><h4>Genomics</h4><p>Transcriptomics</p></div>
-        <div class="skill-item"><div class="icon">✨</div><h4>Shiny Apps</h4><p>Interactive apps</p></div>
-        <div class="skill-item"><div class="icon">📦</div><h4>R Packages</h4><p>10+ packages</p></div>
-        <div class="skill-item"><div class="icon">📖</div><h4>Quarto / Rmd</h4><p>Books & reports</p></div>
-        <div class="skill-item"><div class="icon">🧠</div><h4>ML / DL</h4><p>Keras, sklearn</p></div>
-        <div class="skill-item"><div class="icon">🌐</div><h4>Web Dev</h4><p>HTML, Tailwind</p></div>
-    </div>
+        <section>
+            <div class="section-header">
+                <h2 class="section-heading">Selected Software &amp; Books</h2>
+                <a href="projects.html" class="section-link">All projects &rarr;</a>
+            </div>
+            <div class="card-grid">
+                <article class="card">
+                    <div>
+                        <span class="tag">R Package</span>
+                        <h3 class="pkg-name">cliomicplot</h3>
+                        <p>Publication-ready clinical and multi-omics visualizations in R.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/cliomicplot/" target="_blank" rel="noopener">Docs</a>
+                        <a href="https://github.com/vanhungtran/cliomicplot" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </article>
 
-    <!-- Experience -->
-    <h2 class="section-title">Professional Experience</h2>
-    <div class="timeline">
-        <div class="timeline-item">
-            <div class="timeline-content">
-                <h4>Biostatistician / Bioinformatician</h4>
-                <div class="date">Nov 2022 – Present</div>
-                <div class="company">CK-CARE, Switzerland</div>
-                <p>Multi-omics biomarker discovery, data analysis pipelines, machine learning for allergy research. Managed diverse omics datasets (genomics, transcriptomics, proteomics).</p>
-            </div>
-        </div>
-        <div class="timeline-item">
-            <div class="timeline-content">
-                <h4>Biomarker Statistician – Oncology Early Phase</h4>
-                <div class="date">Apr 2022 – Oct 2022</div>
-                <div class="company">Sanofi-Aventis France, Paris</div>
-                <p>Statistical analysis plans, R package development, oncology biomarker R&D. Data quality control and SAP review.</p>
-            </div>
-        </div>
-        <div class="timeline-item">
-            <div class="timeline-content">
-                <h4>Data Scientist</h4>
-                <div class="date">May 2020 – Feb 2022</div>
-                <div class="company">ENDODIAG, Paris</div>
-                <p>AI/ML for endometriosis diagnosis, high-dimensional biomedical data analysis. Investigated biomarkers to enhance diagnostic accuracy.</p>
-            </div>
-        </div>
-        <div class="timeline-item">
-            <div class="timeline-content">
-                <h4>Research Study Assistant</h4>
-                <div class="date">Nov 2018 – Nov 2019</div>
-                <div class="company">INSERM / INRIA Bordeaux</div>
-                <p>Clinical trial data analysis using single-cell and flow cytometry techniques. Collaborated with Dr. Boris Hejblum.</p>
-            </div>
-        </div>
-    </div>
+                <article class="card">
+                    <div>
+                        <span class="tag tag-book">Quarto Book</span>
+                        <h3 class="pkg-name">cliomicplot_book</h3>
+                        <p>Online handbook for clinical trial reporting, omics profiling, and multi-panel figure assembly with cliomicplot.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/cliomicplot_book/" target="_blank" rel="noopener">Read Book</a>
+                        <a href="https://github.com/vanhungtran/cliomicplot_book" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </article>
 
-    <!-- Education -->
-    <h2 class="section-title">Education</h2>
-    <div class="timeline">
-        <div class="timeline-item">
-            <div class="timeline-content">
-                <h4>PhD in Pathology, Toxicology, Genetics & Nutrition</h4>
-                <div class="date">2015 – 2018</div>
-                <div class="company">Toulouse INP</div>
-                <p>Specialization in Biostatistics, Bioinformatics, Quantitative Genetics</p>
+                <article class="card">
+                    <div>
+                        <span class="tag tag-book">Quarto Book</span>
+                        <h3 class="pkg-name">RforMS</h3>
+                        <p>Mass spectrometry data analysis with R and Bioconductor.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/RforMS/" target="_blank" rel="noopener">Read Book</a>
+                        <a href="https://github.com/vanhungtran/RforMS" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <span class="tag">R Package</span>
+                        <h3 class="pkg-name">themeset</h3>
+                        <p>Reusable ggplot2 theme sets (49 themes, 14 with matching color and fill scales including journal palettes).</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/themeset/" target="_blank" rel="noopener">Docs</a>
+                        <a href="https://github.com/vanhungtran/themeset" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <span class="tag">R Package</span>
+                        <h3 class="pkg-name">OlinkViz</h3>
+                        <p>Visualization toolkit for Olink NPX proteomics data.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/OlinkViz/" target="_blank" rel="noopener">Docs</a>
+                        <a href="https://github.com/vanhungtran/OlinkViz" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <span class="tag">R Package</span>
+                        <h3 class="pkg-name">atcddd</h3>
+                        <p>Offline WHO ATC drug classification and Defined Daily Dose (DDD) lookup in R.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/atcddd/" target="_blank" rel="noopener">Docs</a>
+                        <a href="https://github.com/vanhungtran/atcddd" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <span class="tag">R Package</span>
+                        <h3 class="pkg-name">aucmat</h3>
+                        <p>Matrix ROC analysis for high-dimensional biomarkers with DeLong/bootstrap inference and multiplicity adjustment.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/aucmat/" target="_blank" rel="noopener">Docs</a>
+                        <a href="https://github.com/vanhungtran/aucmat" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <span class="tag tag-book">Quarto Book</span>
+                        <h3 class="pkg-name">PDPKwithR</h3>
+                        <p>Pharmacokinetic and pharmacodynamic (PK/PD) modeling with R.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/PDPKwithR/" target="_blank" rel="noopener">Read Book</a>
+                        <a href="https://github.com/vanhungtran/PDPKwithR" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <span class="tag">Research</span>
+                        <h3>Atopic Dermatitis Meta-Transcriptomics</h3>
+                        <p>Cross-platform meta-transcriptomic analysis of atopic dermatitis datasets in R.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/Atopic-Dermatitis-Meta-Transcriptomic" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </article>
             </div>
-        </div>
-        <div class="timeline-item">
-            <div class="timeline-content">
-                <h4>Master's in Biostatistics, Biomathematics, Bioinformatics</h4>
-                <div class="date">2014 – 2015</div>
-                <div class="company">Université Claude Bernard Lyon 1</div>
-                <p>Grade: Mention Bien – Healthcare Applications</p>
+        </section>
+
+        <section>
+            <h2 class="section-heading">Core Focus</h2>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h3>R &amp; Bioconductor</h3>
+                    <p>Package development, statistical modeling, differential expression, and reproducible workflows.</p>
+                </div>
+                <div class="skill-box">
+                    <h3>Multi-Omics</h3>
+                    <p>Bulk and single-cell transcriptomics, mass spectrometry proteomics, Olink NPX, and CyTOF.</p>
+                </div>
+                <div class="skill-box">
+                    <h3>Biostatistics</h3>
+                    <p>Biomarker validation, survival analysis, meta-analysis, mixed models, and multiplicity control.</p>
+                </div>
+                <div class="skill-box">
+                    <h3>Python &amp; Pipelines</h3>
+                    <p>Machine learning, Airflow workflows, Quarto/R Markdown books, and Shiny applications.</p>
+                </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- Featured Projects Preview -->
-    <h2 class="section-title">Featured Projects</h2>
-    <div class="card-grid">
-        <div class="card">
-            <span class="category-tag tag-blue">R Package</span>
-            <h3>📦 atcddd: WHO ATC/DDD</h3>
-            <p>R package for WHO drug classification and Defined Daily Dose — works offline.</p>
-            <a href="https://vanhungtran.github.io/atcddd/" target="_blank">View →</a>
-        </div>
-        <div class="card">
-            <span class="category-tag tag-purple">R Package</span>
-            <h3>📊 aucmat: Matrix ROC</h3>
-            <p>High-dimensional biomarker ROC with DeLong/bootstrap inference and multiplicity adjustment.</p>
-            <a href="https://vanhungtran.github.io/aucmat/" target="_blank">View →</a>
-        </div>
-        <div class="card">
-            <span class="category-tag tag-teal">Shiny</span>
-            <h3>✨ Feature Selection Studio</h3>
-            <p>Interactive Shiny app: Random Forest, Boruta, RFE, statistical tests — live on shinyapps.io.</p>
-            <a href="https://vanhungtran.shinyapps.io/FSplus/" target="_blank">Launch →</a>
-        </div>
-        <div class="card">
-            <span class="category-tag tag-green">Book</span>
-            <h3>📖 PDPKwithR</h3>
-            <p>21-chapter Quarto book on PK/PD modeling with R.</p>
-            <a href="https://vanhungtran.github.io/PDPKwithR/" target="_blank">Read →</a>
-        </div>
-        <div class="card">
-            <span class="category-tag tag-green">Book</span>
-            <h3>📖 RforMS</h3>
-            <p>26-chapter Quarto book on mass spectrometry data analysis with R/Bioconductor.</p>
-            <a href="https://vanhungtran.github.io/RforMS/" target="_blank">Read →</a>
-        </div>
-        <div class="card">
-            <span class="category-tag tag-orange">Research</span>
-            <h3>🔬 AD Meta-Transcriptomic</h3>
-            <p>Cross-platform meta-analysis across 39 datasets (2,138 subjects).</p>
-            <a href="https://github.com/vanhungtran/Atopic-Dermatitis-Meta-Transcriptomic" target="_blank">View →</a>
-        </div>
-    </div>
-    <div style="text-align:center;margin:32px 0 48px">
-        <a href="projects.html" class="btn btn-primary">View All 48 Projects →</a>
-    </div>
+        <section>
+            <h2 class="section-heading">Experience</h2>
+            <div class="timeline">
+                <div class="timeline-row">
+                    <div class="timeline-date">Nov 2022 &ndash; Present</div>
+                    <div class="timeline-body">
+                        <h3>Biostatistician / Bioinformatician</h3>
+                        <div class="timeline-org">CK-CARE, Switzerland</div>
+                        <p>Multi-omics biomarker discovery, analysis pipelines, and statistical modeling across genomics, transcriptomics, and proteomics datasets.</p>
+                    </div>
+                </div>
+                <div class="timeline-row">
+                    <div class="timeline-date">Apr 2022 &ndash; Oct 2022</div>
+                    <div class="timeline-body">
+                        <h3>Biomarker Statistician &mdash; Early Phase Oncology</h3>
+                        <div class="timeline-org">Sanofi-Aventis France, Paris</div>
+                        <p>Statistical analysis plans (SAPs), R package development, data quality control, and oncology biomarker R&amp;D.</p>
+                    </div>
+                </div>
+                <div class="timeline-row">
+                    <div class="timeline-date">May 2020 &ndash; Feb 2022</div>
+                    <div class="timeline-body">
+                        <h3>Data Scientist</h3>
+                        <div class="timeline-org">ENDODIAG, Paris</div>
+                        <p>Biomarker discovery and machine learning on high-dimensional biomedical data for endometriosis diagnostics.</p>
+                    </div>
+                </div>
+                <div class="timeline-row">
+                    <div class="timeline-date">Nov 2018 &ndash; Nov 2019</div>
+                    <div class="timeline-body">
+                        <h3>Research Study Assistant</h3>
+                        <div class="timeline-org">INSERM / INRIA Bordeaux</div>
+                        <p>Clinical trial data analysis using single-cell and flow cytometry methods.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <!-- Connect -->
-    <section class="contact-section">
-        <h2 class="section-title">Let's Connect</h2>
-        <p style="color:var(--text-secondary);margin-bottom:24px">I'd love to hear from you — whether for collaboration, research, or just to say hello.</p>
-        <div class="links social-icon">
-            <a href="https://www.linkedin.com/in/lucas-vh-t-b9836283" target="_blank">LinkedIn</a>
-            <a href="https://github.com/vanhungtran" target="_blank">GitHub</a>
-            <a href="https://rpubs.com/hung/" target="_blank">RPubs</a>
-            <a href="mailto:tranhungydhcm@gmail.com">Email</a>
-            <a href="CVLucasTRAN.pdf" download>CV PDF</a>
-        </div>
-    </section>
+        <section>
+            <h2 class="section-heading">Education</h2>
+            <div class="timeline">
+                <div class="timeline-row">
+                    <div class="timeline-date">2015 &ndash; 2018</div>
+                    <div class="timeline-body">
+                        <h3>PhD in Pathology, Toxicology, Genetics &amp; Nutrition</h3>
+                        <div class="timeline-org">Toulouse INP</div>
+                        <p>Specialization in biostatistics, bioinformatics, and quantitative genetics.</p>
+                    </div>
+                </div>
+                <div class="timeline-row">
+                    <div class="timeline-date">2014 &ndash; 2015</div>
+                    <div class="timeline-body">
+                        <h3>MSc in Biostatistics, Biomathematics &amp; Bioinformatics</h3>
+                        <div class="timeline-org">Universit&eacute; Claude Bernard Lyon 1</div>
+                        <p>Mention Bien &mdash; Healthcare Applications.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-        <p>&copy; 2025 <a href="index.html">Lucas VHH TRAN</a>. Transforming data into insights, one analysis at a time.</p>
+        <section>
+            <div class="contact-bar">
+                <div>
+                    <h2 class="section-heading" style="margin-bottom:4px;font-size:1.35rem;">Contact</h2>
+                    <p style="color:var(--text-secondary);font-size:0.92rem;">Open to research collaboration and statistical consulting.</p>
+                </div>
+                <div class="contact-links">
+                    <a href="https://github.com/vanhungtran" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.linkedin.com/in/lucas-vh-t-b9836283" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://rpubs.com/hung/" target="_blank" rel="noopener">RPubs</a>
+                    <a href="mailto:tranhungydhcm@gmail.com">Email</a>
+                    <a href="CVLucasTRAN.pdf" download>CV (PDF)</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">&copy; 2026 Lucas VHH TRAN</div>
     </footer>
 
-    <script src="js/effects.js"></script>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var btn = document.getElementById('themeToggle');
+            function apply(theme) {
+                root.setAttribute('data-theme', theme);
+                btn.textContent = theme === 'dark' ? 'Light' : 'Dark';
+            }
+            var saved = localStorage.getItem('theme') || 'light';
+            apply(saved);
+            btn.addEventListener('click', function () {
+                var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                localStorage.setItem('theme', next);
+                apply(next);
+            });
+        })();
+    </script>
 </body>
 </html>
