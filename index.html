@@ -549,11 +549,11 @@
                 root.setAttribute('data-theme', theme);
                 btn.textContent = theme === 'dark' ? 'Light' : 'Dark';
             }
-            var saved = localStorage.getItem('theme') || 'dark';
+            var saved = localStorage.getItem('site-theme') || 'dark';
             apply(saved);
             btn.addEventListener('click', function () {
                 var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-                localStorage.setItem('theme', next);
+                localStorage.setItem('site-theme', next);
                 apply(next);
             });
         })();
