@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -192,7 +192,7 @@
                 <a href="projects.html">Projects</a>
                 <a href="blog.html" class="active">Blog</a>
                 <a href="CVLucasTRAN.pdf" target="_blank" rel="noopener">CV</a>
-                <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Dark</button>
+                <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Light</button>
             </nav>
         </div>
     </header>
@@ -409,7 +409,7 @@
                 root.setAttribute('data-theme', t);
                 themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
             }
-            applyTheme(localStorage.getItem('theme') || 'light');
+            applyTheme(localStorage.getItem('theme') || 'dark');
             themeBtn.addEventListener('click', function () {
                 var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
                 localStorage.setItem('theme', next);
