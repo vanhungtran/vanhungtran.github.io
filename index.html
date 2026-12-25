@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lucas VHH TRAN — Biostatistics &amp; Bioinformatics</title>
-    <meta name="description" content="Lucas VHH TRAN — Biomarker Biostatistician and Bioinformatician. R packages, Quarto handbooks, and multi-omics research.">
+    <title>Lucas V.H. Huynh TRAN, PhD — Senior Biostatistician</title>
+    <meta name="description" content="Lucas V.H. Huynh TRAN, PhD — Senior Biostatistician in clinical trials, regulatory biostatistics, and translational multi-omics.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -79,11 +79,7 @@
         }
         .brand:hover { text-decoration: none; color: var(--accent); }
         nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-        nav a {
-            color: var(--text-secondary);
-            font-size: 0.92rem;
-            font-weight: 500;
-        }
+        nav a { color: var(--text-secondary); font-size: 0.92rem; font-weight: 500; }
         nav a:hover, nav a.active { color: var(--accent); text-decoration: none; }
         .theme-btn {
             background: var(--bg-subtle);
@@ -98,16 +94,16 @@
         }
         .theme-btn:hover { border-color: var(--accent); color: var(--text); }
 
-        .hero { padding: 56px 0 40px; }
+        .hero { padding: 56px 0 36px; }
         .hero-grid {
             display: grid;
-            grid-template-columns: 1.5fr 0.7fr;
+            grid-template-columns: 1.55fr 0.65fr;
             gap: 40px;
             align-items: center;
         }
         .hero h1 {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: 2.4rem;
+            font-size: 2.35rem;
             line-height: 1.2;
             margin-bottom: 10px;
             color: var(--text);
@@ -120,21 +116,36 @@
         }
         .hero p {
             color: var(--text-secondary);
-            font-size: 1rem;
+            font-size: 0.98rem;
+            margin-bottom: 22px;
+            max-width: 650px;
+        }
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
             margin-bottom: 24px;
-            max-width: 620px;
+        }
+        .pill {
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 4px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
         }
         .stats {
             display: flex;
-            gap: 24px;
+            gap: 28px;
             flex-wrap: wrap;
-            margin-bottom: 28px;
-            padding: 16px 0;
+            margin-bottom: 26px;
+            padding: 14px 0;
             border-top: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
         }
-        .stat-value { font-size: 1.4rem; font-weight: 700; color: var(--text); }
-        .stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+        .stat-value { font-size: 1.35rem; font-weight: 700; color: var(--text); }
+        .stat-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
         .actions { display: flex; gap: 12px; flex-wrap: wrap; }
         .btn {
             display: inline-block;
@@ -145,8 +156,9 @@
             transition: background 0.15s ease, border-color 0.15s ease;
         }
         .btn:hover { text-decoration: none; }
-        .btn-primary { background: var(--accent); color: #ffffff; }
-        .btn-primary:hover { background: var(--accent-hover); color: #ffffff; }
+        .btn-primary { background: var(--accent); color: #0f172a; }
+        [data-theme="light"] .btn-primary { color: #ffffff; }
+        .btn-primary:hover { background: var(--accent-hover); }
         .btn-outline { background: var(--bg-surface); color: var(--text); border: 1px solid var(--border); }
         .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
         .hero-photo { display: flex; justify-content: center; }
@@ -158,10 +170,10 @@
             border: 2px solid var(--border);
         }
 
-        section { padding: 36px 0; }
+        section { padding: 34px 0; }
         h2.section-heading {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: 1.75rem;
+            font-size: 1.7rem;
             margin-bottom: 20px;
             color: var(--text);
         }
@@ -185,17 +197,43 @@
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 20px;
+            overflow: hidden;
             box-shadow: var(--shadow);
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
             transition: box-shadow 0.15s ease, border-color 0.15s ease;
         }
         .card:hover { box-shadow: var(--shadow-hover); border-color: var(--accent); }
+        .card-thumb {
+            width: 100%;
+            height: 156px;
+            background: #0b1220;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .card-thumb img.contain {
+            object-fit: contain;
+            padding: 10px;
+        }
+        .card-body {
+            padding: 18px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
         .tag {
             display: inline-block;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.04em;
@@ -203,33 +241,48 @@
             border-radius: 4px;
             background: var(--accent-soft);
             color: var(--accent);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             width: fit-content;
         }
         .tag-book { background: var(--teal-soft); color: var(--teal); }
         .card h3 {
-            font-size: 1.05rem;
+            font-size: 1.04rem;
             font-weight: 600;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             color: var(--text);
         }
-        .pkg-name { font-family: 'JetBrains Mono', monospace; font-size: 0.98rem; }
-        .card p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 14px; }
-        .card-links { display: flex; gap: 16px; font-size: 0.86rem; font-weight: 500; }
+        .pkg-name { font-family: 'JetBrains Mono', monospace; font-size: 0.96rem; }
+        .card p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px; }
+        .card-links { display: flex; gap: 16px; font-size: 0.85rem; font-weight: 500; }
 
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
             gap: 16px;
         }
         .skill-box {
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 16px;
+            padding: 18px;
         }
-        .skill-box h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+        .skill-box h3 { font-size: 0.96rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
         .skill-box p { font-size: 0.86rem; color: var(--text-secondary); }
+
+        .pub-list {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+        }
+        .pub-list li {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .pub-list strong { color: var(--text); }
 
         .timeline { display: grid; gap: 16px; }
         .timeline-row {
@@ -250,14 +303,14 @@
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 28px;
+            padding: 26px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 20px;
             flex-wrap: wrap;
         }
-        .contact-links { display: flex; gap: 20px; flex-wrap: wrap; font-weight: 500; font-size: 0.94rem; }
+        .contact-links { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 500; font-size: 0.92rem; }
 
         footer {
             margin-top: 32px;
@@ -294,9 +347,19 @@
         <section class="hero">
             <div class="hero-grid">
                 <div>
-                    <h1>Lucas VHH TRAN</h1>
-                    <div class="hero-role">Biomarker Biostatistician &amp; Bioinformatician</div>
-                    <p>Biostatistician and bioinformatician with over 10 years of experience in clinical biomarker discovery, multi-omics analysis (transcriptomics, proteomics, cytometry), and R software development. Currently at CK-CARE in Switzerland.</p>
+                    <h1>Lucas V.H. Huynh TRAN, PhD</h1>
+                    <div class="hero-role">Senior Biostatistician &middot; Clinical Trials, Biomarkers &amp; Translational Multi-Omics</div>
+                    <p>Senior biostatistician with over 10 years of experience across clinical trials, observational registries, and translational biomarker research in immunology, oncology, and rare disease. Specialized in study design, SAPs and TFLs, CDISC (SDTM/ADaM), ICH/GCP compliance, longitudinal and survival modeling, and multi-omics integration in R, SAS, and Python.</p>
+                    <div class="pill-row">
+                        <span class="pill">Phase I&ndash;III Trials</span>
+                        <span class="pill">SAP &amp; TFLs</span>
+                        <span class="pill">CDISC SDTM / ADaM</span>
+                        <span class="pill">ICH E9 / GCP</span>
+                        <span class="pill">SAS BASE / STAT</span>
+                        <span class="pill">R / Bioconductor</span>
+                        <span class="pill">MMRM &amp; Survival</span>
+                        <span class="pill">Multi-Omics</span>
+                    </div>
                     <div class="stats">
                         <div>
                             <div class="stat-value">40</div>
@@ -318,7 +381,7 @@
                     </div>
                 </div>
                 <div class="hero-photo">
-                    <img src="profile-photo2.png" alt="Lucas VHH TRAN">
+                    <img src="profile-photo2.png" alt="Lucas V.H. Huynh TRAN">
                 </div>
             </div>
         </section>
@@ -330,134 +393,193 @@
             </div>
             <div class="card-grid">
                 <article class="card">
-                    <div>
-                        <span class="tag">R Package</span>
-                        <h3 class="pkg-name">cliomicplot</h3>
-                        <p>Publication-ready clinical and multi-omics visualizations in R.</p>
+                    <div class="card-thumb">
+                        <img src="https://raw.githubusercontent.com/vanhungtran/cliomicplot/master/docs/articles/case-study-atopic-dermatitis_files/figure-html/ad-composite-1.png" alt="cliomicplot composite figure" loading="lazy">
                     </div>
-                    <div class="card-links">
-                        <a href="https://vanhungtran.github.io/cliomicplot/" target="_blank" rel="noopener">Docs</a>
-                        <a href="https://github.com/vanhungtran/cliomicplot" target="_blank" rel="noopener">GitHub</a>
-                    </div>
-                </article>
-
-                <article class="card">
-                    <div>
-                        <span class="tag tag-book">Quarto Book</span>
-                        <h3 class="pkg-name">cliomicplot_book</h3>
-                        <p>Online handbook for clinical trial reporting, omics profiling, and multi-panel figure assembly with cliomicplot.</p>
-                    </div>
-                    <div class="card-links">
-                        <a href="https://vanhungtran.github.io/cliomicplot_book/" target="_blank" rel="noopener">Read Book</a>
-                        <a href="https://github.com/vanhungtran/cliomicplot_book" target="_blank" rel="noopener">GitHub</a>
+                    <div class="card-body">
+                        <div>
+                            <span class="tag">R Package</span>
+                            <h3 class="pkg-name">cliomicplot</h3>
+                            <p>Publication-ready clinical and multi-omics visualizations in R.</p>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://vanhungtran.github.io/cliomicplot/" target="_blank" rel="noopener">Docs</a>
+                            <a href="https://github.com/vanhungtran/cliomicplot" target="_blank" rel="noopener">GitHub</a>
+                        </div>
                     </div>
                 </article>
 
                 <article class="card">
-                    <div>
-                        <span class="tag tag-book">Quarto Book</span>
-                        <h3 class="pkg-name">RforMS</h3>
-                        <p>Mass spectrometry data analysis with R and Bioconductor.</p>
+                    <div class="card-thumb">
+                        <img src="https://raw.githubusercontent.com/vanhungtran/cliomicplot_book/master/docs/01-grammar-and-api_files/figure-html/ecology-raincloud-demo-1.png" alt="cliomicplot handbook figure" loading="lazy">
                     </div>
-                    <div class="card-links">
-                        <a href="https://vanhungtran.github.io/RforMS/" target="_blank" rel="noopener">Read Book</a>
-                        <a href="https://github.com/vanhungtran/RforMS" target="_blank" rel="noopener">GitHub</a>
-                    </div>
-                </article>
-
-                <article class="card">
-                    <div>
-                        <span class="tag">R Package</span>
-                        <h3 class="pkg-name">themeset</h3>
-                        <p>Reusable ggplot2 theme sets (49 themes, 14 with matching color and fill scales including journal palettes).</p>
-                    </div>
-                    <div class="card-links">
-                        <a href="https://vanhungtran.github.io/themeset/" target="_blank" rel="noopener">Docs</a>
-                        <a href="https://github.com/vanhungtran/themeset" target="_blank" rel="noopener">GitHub</a>
+                    <div class="card-body">
+                        <div>
+                            <span class="tag tag-book">Quarto Book</span>
+                            <h3 class="pkg-name">cliomicplot_book</h3>
+                            <p>Online handbook for clinical trial reporting, omics profiling, and multi-panel figure assembly.</p>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://vanhungtran.github.io/cliomicplot_book/" target="_blank" rel="noopener">Read Book</a>
+                            <a href="https://github.com/vanhungtran/cliomicplot_book" target="_blank" rel="noopener">GitHub</a>
+                        </div>
                     </div>
                 </article>
 
                 <article class="card">
-                    <div>
-                        <span class="tag">R Package</span>
-                        <h3 class="pkg-name">OlinkViz</h3>
-                        <p>Visualization toolkit for Olink NPX proteomics data.</p>
+                    <div class="card-thumb">
+                        <img src="https://raw.githubusercontent.com/vanhungtran/RforMS/master/cover.png" alt="RforMS book cover" class="contain" loading="lazy">
                     </div>
-                    <div class="card-links">
-                        <a href="https://vanhungtran.github.io/OlinkViz/" target="_blank" rel="noopener">Docs</a>
-                        <a href="https://github.com/vanhungtran/OlinkViz" target="_blank" rel="noopener">GitHub</a>
-                    </div>
-                </article>
-
-                <article class="card">
-                    <div>
-                        <span class="tag">R Package</span>
-                        <h3 class="pkg-name">atcddd</h3>
-                        <p>Offline WHO ATC drug classification and Defined Daily Dose (DDD) lookup in R.</p>
-                    </div>
-                    <div class="card-links">
-                        <a href="https://vanhungtran.github.io/atcddd/" target="_blank" rel="noopener">Docs</a>
-                        <a href="https://github.com/vanhungtran/atcddd" target="_blank" rel="noopener">GitHub</a>
+                    <div class="card-body">
+                        <div>
+                            <span class="tag tag-book">Quarto Book</span>
+                            <h3 class="pkg-name">RforMS</h3>
+                            <p>Mass spectrometry data analysis and proteomics workflows with R and Bioconductor.</p>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://vanhungtran.github.io/RforMS/" target="_blank" rel="noopener">Read Book</a>
+                            <a href="https://github.com/vanhungtran/RforMS" target="_blank" rel="noopener">GitHub</a>
+                        </div>
                     </div>
                 </article>
 
                 <article class="card">
-                    <div>
-                        <span class="tag">R Package</span>
-                        <h3 class="pkg-name">aucmat</h3>
-                        <p>Matrix ROC analysis for high-dimensional biomarkers with DeLong/bootstrap inference and multiplicity adjustment.</p>
+                    <div class="card-thumb">
+                        <img src="https://raw.githubusercontent.com/vanhungtran/themeset/main/articles/figure-gallery_files/figure-gfm/composite-1.png" alt="themeset gallery" loading="lazy">
                     </div>
-                    <div class="card-links">
-                        <a href="https://vanhungtran.github.io/aucmat/" target="_blank" rel="noopener">Docs</a>
-                        <a href="https://github.com/vanhungtran/aucmat" target="_blank" rel="noopener">GitHub</a>
-                    </div>
-                </article>
-
-                <article class="card">
-                    <div>
-                        <span class="tag tag-book">Quarto Book</span>
-                        <h3 class="pkg-name">PDPKwithR</h3>
-                        <p>Pharmacokinetic and pharmacodynamic (PK/PD) modeling with R.</p>
-                    </div>
-                    <div class="card-links">
-                        <a href="https://vanhungtran.github.io/PDPKwithR/" target="_blank" rel="noopener">Read Book</a>
-                        <a href="https://github.com/vanhungtran/PDPKwithR" target="_blank" rel="noopener">GitHub</a>
+                    <div class="card-body">
+                        <div>
+                            <span class="tag">R Package</span>
+                            <h3 class="pkg-name">themeset</h3>
+                            <p>49 reusable ggplot2 themes, 14 with matching journal color and fill scales.</p>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://vanhungtran.github.io/themeset/" target="_blank" rel="noopener">Docs</a>
+                            <a href="https://github.com/vanhungtran/themeset" target="_blank" rel="noopener">GitHub</a>
+                        </div>
                     </div>
                 </article>
 
                 <article class="card">
-                    <div>
-                        <span class="tag">Research</span>
-                        <h3>Atopic Dermatitis Meta-Transcriptomics</h3>
-                        <p>Cross-platform meta-transcriptomic analysis of atopic dermatitis datasets in R.</p>
+                    <div class="card-thumb">
+                        <img src="https://raw.githubusercontent.com/vanhungtran/OlinkViz/main/man/figures/readme-heatmap.png" alt="OlinkViz heatmap" loading="lazy">
                     </div>
-                    <div class="card-links">
-                        <a href="https://github.com/vanhungtran/Atopic-Dermatitis-Meta-Transcriptomic" target="_blank" rel="noopener">GitHub</a>
+                    <div class="card-body">
+                        <div>
+                            <span class="tag">R Package</span>
+                            <h3 class="pkg-name">OlinkViz</h3>
+                            <p>Visualization toolkit for Olink NPX proteomics datasets.</p>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://vanhungtran.github.io/OlinkViz/" target="_blank" rel="noopener">Docs</a>
+                            <a href="https://github.com/vanhungtran/OlinkViz" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-thumb">
+                        <img src="https://raw.githubusercontent.com/vanhungtran/atcddd/master/docs/articles/atcddd_overview.png" alt="atcddd overview" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <span class="tag">R Package</span>
+                            <h3 class="pkg-name">atcddd</h3>
+                            <p>Offline WHO ATC drug classification and Defined Daily Dose (DDD) lookup in R.</p>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://vanhungtran.github.io/atcddd/" target="_blank" rel="noopener">Docs</a>
+                            <a href="https://github.com/vanhungtran/atcddd" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-thumb">
+                        <img src="https://raw.githubusercontent.com/vanhungtran/aucmat/main/man/figures/logo.png" alt="aucmat logo" class="contain" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <span class="tag">R Package</span>
+                            <h3 class="pkg-name">aucmat</h3>
+                            <p>Matrix ROC analysis for high-dimensional biomarkers with DeLong/bootstrap inference and multiplicity adjustment.</p>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://vanhungtran.github.io/aucmat/" target="_blank" rel="noopener">Docs</a>
+                            <a href="https://github.com/vanhungtran/aucmat" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-thumb">
+                        <img src="https://raw.githubusercontent.com/vanhungtran/PDPKwithR/master/_freeze/01-intro-pkpd/figure-html/unnamed-chunk-1-1.png" alt="PDPKwithR curve" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <span class="tag tag-book">Quarto Book</span>
+                            <h3 class="pkg-name">PDPKwithR</h3>
+                            <p>Pharmacokinetic and pharmacodynamic (PK/PD) modeling with R.</p>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://vanhungtran.github.io/PDPKwithR/" target="_blank" rel="noopener">Read Book</a>
+                            <a href="https://github.com/vanhungtran/PDPKwithR" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-thumb">
+                        <img src="Post/GEO_thumbnail.png" alt="AD Meta-Transcriptomic alluvial plot" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <span class="tag">Research</span>
+                            <h3>Atopic Dermatitis Meta-Transcriptomics</h3>
+                            <p>Cross-platform meta-transcriptomic analysis of atopic dermatitis datasets in R.</p>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://github.com/vanhungtran/Atopic-Dermatitis-Meta-Transcriptomic" target="_blank" rel="noopener">GitHub</a>
+                        </div>
                     </div>
                 </article>
             </div>
         </section>
 
         <section>
-            <h2 class="section-heading">Core Focus</h2>
+            <h2 class="section-heading">Clinical Trials &amp; Statistical Focus</h2>
             <div class="skills-grid">
                 <div class="skill-box">
-                    <h3>R &amp; Bioconductor</h3>
-                    <p>Package development, statistical modeling, differential expression, and reproducible workflows.</p>
+                    <h3>Clinical Trial Biostatistics</h3>
+                    <p>Phase I&ndash;III study design, sample size calculation, SAPs, TFL specifications and QC, interim reporting, and CRO/FSP oversight.</p>
                 </div>
                 <div class="skill-box">
-                    <h3>Multi-Omics</h3>
-                    <p>Bulk and single-cell transcriptomics, mass spectrometry proteomics, Olink NPX, and CyTOF.</p>
+                    <h3>Regulatory &amp; Standards</h3>
+                    <p>ICH E9 / GCP, CDISC (SDTM, ADaM), FDA/EMA/PMDA guidance, and audit-ready programming in SAS (BASE, STAT) and R.</p>
                 </div>
                 <div class="skill-box">
-                    <h3>Biostatistics</h3>
-                    <p>Biomarker validation, survival analysis, meta-analysis, mixed models, and multiplicity control.</p>
+                    <h3>Statistical Modeling</h3>
+                    <p>MMRM, longitudinal mixed-effects and random regression models, survival and competing risks, Bayesian and causal inference, meta-analysis.</p>
                 </div>
                 <div class="skill-box">
-                    <h3>Python &amp; Pipelines</h3>
-                    <p>Machine learning, Airflow workflows, Quarto/R Markdown books, and Shiny applications.</p>
+                    <h3>Translational Multi-Omics</h3>
+                    <p>Bulk and single-cell RNA-seq, Olink NPX and mass spectrometry proteomics, CyTOF, biomarker stratification, Nextflow, Docker, and SLURM HPC.</p>
                 </div>
             </div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2 class="section-heading">Selected Publications</h2>
+                <a href="https://scholar.google.com/citations?user=eio852UAAAAJ" target="_blank" rel="noopener" class="section-link">Google Scholar &rarr;</a>
+            </div>
+            <ul class="pub-list">
+                <li>Zeiser K, Huber M, Tolkachev V, <strong>Huynh-Tran VH</strong>, et al. (2026). Visibility of lesions and sex matter in atopic dermatitis &mdash; cross-sectional results of 1011 patients. <em>JID Innovations</em>, 100555. <a href="https://doi.org/10.1016/j.xjidi.2026.100555" target="_blank" rel="noopener">doi:10.1016/j.xjidi.2026.100555</a></li>
+                <li>Fehr D, <strong>Huynh-Tran VH</strong>, Maintz L, &hellip;, Br&uuml;ggen M (2025). Deciphering the connection between atopic dermatitis and cardiovascular diseases: analysis of clinical associations and cardiometabolic proteins. <em>Allergy</em>, 80(8), 2187&ndash;2200. <a href="https://doi.org/10.1111/all.16588" target="_blank" rel="noopener">doi:10.1111/all.16588</a></li>
+                <li>H&ouml;fle J, Trenkner T, Kleist N, &hellip;, <strong>Huynh-Tran VH</strong>, &hellip;, K&ouml;rner C (2022). Engagement of TRAIL triggers degranulation and IFN&gamma; production in human natural killer cells. <em>EMBO Reports</em>, 23(8). <a href="https://doi.org/10.15252/embr.202154133" target="_blank" rel="noopener">doi:10.15252/embr.202154133</a></li>
+                <li>David I, Ricard A, <strong>Huynh-Tran VH</strong>, Dekkers JCM, Gilbert H (2022). Quality of breeding value predictions from longitudinal analyses, with application to residual feed intake in pigs. <em>Genetics Selection Evolution</em>, 54(1), 32. <a href="https://doi.org/10.1186/s12711-022-00722-w" target="_blank" rel="noopener">doi:10.1186/s12711-022-00722-w</a></li>
+                <li>Schwane V, <strong>Huynh-Tran VH</strong>, Vollmers S, &hellip;, K&ouml;rner C (2020). Distinct signatures in the receptor repertoire discriminate CD56bright and CD56dim natural killer cells. <em>Frontiers in Immunology</em>, 11, 568927. <a href="https://doi.org/10.3389/fimmu.2020.568927" target="_blank" rel="noopener">doi:10.3389/fimmu.2020.568927</a></li>
+            </ul>
         </section>
 
         <section>
@@ -466,33 +588,33 @@
                 <div class="timeline-row">
                     <div class="timeline-date">Nov 2022 &ndash; Present</div>
                     <div class="timeline-body">
-                        <h3>Biostatistician / Bioinformatician</h3>
-                        <div class="timeline-org">CK-CARE, Switzerland</div>
-                        <p>Multi-omics biomarker discovery, analysis pipelines, and statistical modeling across genomics, transcriptomics, and proteomics datasets.</p>
+                        <h3>Senior Biostatistician</h3>
+                        <div class="timeline-org">CK-CARE, Davos, Switzerland</div>
+                        <p>Statistical strategy for observational and translational cohorts (PRORAD, 3,000+ patients), SAPs and TFL shells under ICH/GCP, R/SAS QC, and containerized multi-omics workflows (RNA-seq, Olink, IHC).</p>
                     </div>
                 </div>
                 <div class="timeline-row">
                     <div class="timeline-date">Apr 2022 &ndash; Oct 2022</div>
                     <div class="timeline-body">
-                        <h3>Biomarker Statistician &mdash; Early Phase Oncology</h3>
-                        <div class="timeline-org">Sanofi-Aventis France, Paris</div>
-                        <p>Statistical analysis plans (SAPs), R package development, data quality control, and oncology biomarker R&amp;D.</p>
+                        <h3>Senior Biostatistician &mdash; Preclinical Oncology Biomarkers</h3>
+                        <div class="timeline-org">Aixial (Consultant at SANOFI), Paris</div>
+                        <p>Statistical design, SAPs, R/SAS programming, TFLs, Spotfire dashboards, and cross-indication transcriptomic signatures for early-phase oncology trials.</p>
                     </div>
                 </div>
                 <div class="timeline-row">
-                    <div class="timeline-date">May 2020 &ndash; Feb 2022</div>
+                    <div class="timeline-date">Jun 2020 &ndash; Feb 2022</div>
                     <div class="timeline-body">
-                        <h3>Data Scientist</h3>
+                        <h3>Biomarker Data Scientist / Biostatistician</h3>
                         <div class="timeline-org">ENDODIAG, Paris</div>
-                        <p>Biomarker discovery and machine learning on high-dimensional biomedical data for endometriosis diagnostics.</p>
+                        <p>Biomarker study design, ICH/GCP data lifecycle management, and multi-omics predictive modeling (microRNA, RNA-seq, proteomics) for endometriosis diagnostics.</p>
                     </div>
                 </div>
                 <div class="timeline-row">
-                    <div class="timeline-date">Nov 2018 &ndash; Nov 2019</div>
+                    <div class="timeline-date">Nov 2018 &ndash; Oct 2019</div>
                     <div class="timeline-body">
-                        <h3>Research Study Assistant</h3>
-                        <div class="timeline-org">INSERM / INRIA Bordeaux</div>
-                        <p>Clinical trial data analysis using single-cell and flow cytometry methods.</p>
+                        <h3>Postdoctoral Biostatistician &mdash; Phase I&ndash;II Clinical Trials</h3>
+                        <div class="timeline-org">Bordeaux School of Public Health (INSERM / INRIA)</div>
+                        <p>Phase I&ndash;II HIV vaccine trial analyses (DALIA), longitudinal immunogenicity modeling, Bayesian and causal inference, and R/Shiny reporting tools.</p>
                     </div>
                 </div>
             </div>
@@ -506,15 +628,23 @@
                     <div class="timeline-body">
                         <h3>PhD in Pathology, Toxicology, Genetics &amp; Nutrition</h3>
                         <div class="timeline-org">Toulouse INP</div>
-                        <p>Specialization in biostatistics, bioinformatics, and quantitative genetics.</p>
+                        <p>Longitudinal modeling, quantitative genetics, and high-dimensional biological data integration (EU Horizon 2020 Feed-a-Gene).</p>
                     </div>
                 </div>
                 <div class="timeline-row">
                     <div class="timeline-date">2014 &ndash; 2015</div>
                     <div class="timeline-body">
-                        <h3>MSc in Biostatistics, Biomathematics &amp; Bioinformatics</h3>
+                        <h3>MSc in Public Health (Biostatistics &amp; Bioinformatics)</h3>
                         <div class="timeline-org">Universit&eacute; Claude Bernard Lyon 1</div>
-                        <p>Mention Bien &mdash; Healthcare Applications.</p>
+                        <p>Mention Bien &mdash; Biostatistics, Biomathematics, Bioinformatics &amp; Health.</p>
+                    </div>
+                </div>
+                <div class="timeline-row">
+                    <div class="timeline-date">2008 &ndash; 2013</div>
+                    <div class="timeline-body">
+                        <h3>Degree of Pharmacist</h3>
+                        <div class="timeline-org">University of Medicine and Pharmacy, Ho Chi Minh City</div>
+                        <p>Pharmaceutical sciences and ex-vivo percutaneous drug absorption.</p>
                     </div>
                 </div>
             </div>
@@ -528,6 +658,8 @@
                 </div>
                 <div class="contact-links">
                     <a href="https://github.com/vanhungtran" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://orcid.org/0000-0002-5226-3553" target="_blank" rel="noopener">ORCID</a>
+                    <a href="https://scholar.google.com/citations?user=eio852UAAAAJ" target="_blank" rel="noopener">Scholar</a>
                     <a href="https://www.linkedin.com/in/lucas-vh-t-b9836283" target="_blank" rel="noopener">LinkedIn</a>
                     <a href="https://rpubs.com/hung/" target="_blank" rel="noopener">RPubs</a>
                     <a href="mailto:tranhungydhcm@gmail.com">Email</a>
@@ -538,7 +670,7 @@
     </main>
 
     <footer>
-        <div class="container">&copy; 2026 Lucas VHH TRAN</div>
+        <div class="container">&copy; 2026 Lucas V.H. Huynh TRAN</div>
     </footer>
 
     <script>

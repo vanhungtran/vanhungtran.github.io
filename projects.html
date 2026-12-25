@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects — Lucas VHH TRAN</title>
-    <meta name="description" content="Open-source R packages, Quarto books, omics workflows, Shiny applications, and research repositories by Lucas VHH TRAN.">
+    <title>Projects — Lucas V.H. Huynh TRAN, PhD</title>
+    <meta name="description" content="Open-source R packages, Quarto books, omics workflows, Shiny applications, and research repositories by Lucas V.H. Huynh TRAN.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -133,8 +133,9 @@
         .filter-btn.active {
             background: var(--accent);
             border-color: var(--accent);
-            color: #ffffff;
+            color: #0f172a;
         }
+        [data-theme="light"] .filter-btn.active { color: #ffffff; }
         .search-input {
             background: var(--bg-surface);
             color: var(--text);
@@ -158,16 +159,42 @@
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 20px;
+            overflow: hidden;
             box-shadow: var(--shadow);
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
             transition: box-shadow 0.15s ease, border-color 0.15s ease;
         }
         .card:hover { box-shadow: var(--shadow-hover); border-color: var(--accent); }
         .card.hidden { display: none; }
-        .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .card-thumb {
+            width: 100%;
+            height: 152px;
+            background: #0b1220;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .card-thumb img.contain {
+            object-fit: contain;
+            padding: 10px;
+        }
+        .card-body {
+            padding: 18px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+        .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
         .tag {
             display: inline-block;
             font-size: 0.7rem;
@@ -183,8 +210,8 @@
         .tag-research { background: var(--amber-soft); color: var(--amber); }
         .tag-app { background: var(--slate-soft); color: var(--slate); }
         .lang { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted); }
-        .card h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; color: var(--text); }
-        .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.96rem; }
+        .card h2 { font-size: 1.04rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+        .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; }
         .card p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px; }
         .card-links { display: flex; gap: 16px; font-size: 0.85rem; font-weight: 500; }
 
@@ -214,7 +241,7 @@
     <main class="container">
         <section class="page-head">
             <h1>Projects</h1>
-            <p>Public R packages, Quarto books, omics workflows, Shiny applications, and research notebooks from <a href="https://github.com/vanhungtran?tab=repositories" target="_blank" rel="noopener">github.com/vanhungtran</a>.</p>
+            <p>Public R packages, Quarto books, omics workflows, Shiny applications, and research repositories from <a href="https://github.com/vanhungtran?tab=repositories" target="_blank" rel="noopener">github.com/vanhungtran</a>.</p>
         </section>
 
         <div class="controls">
@@ -234,387 +261,478 @@
         <div class="grid" id="projectGrid">
             <!-- Books -->
             <article class="card" data-category="book">
-                <div>
-                    <div class="card-top"><span class="tag tag-book">Book</span><span class="lang">Quarto</span></div>
-                    <h2 class="mono">cliomicplot_book</h2>
-                    <p>Online handbook for clinical trial reporting, omics profiling, network figures, and multi-panel assembly with cliomicplot.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://vanhungtran.github.io/cliomicplot_book/" target="_blank" rel="noopener">Read Book</a>
-                    <a href="https://github.com/vanhungtran/cliomicplot_book" target="_blank" rel="noopener">GitHub</a>
-                </div>
-            </article>
-
-            <article class="card" data-category="book">
-                <div>
-                    <div class="card-top"><span class="tag tag-book">Book</span><span class="lang">Quarto</span></div>
-                    <h2 class="mono">RforMS</h2>
-                    <p>Quarto book on mass spectrometry data analysis and proteomics workflows with R and Bioconductor.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://vanhungtran.github.io/RforMS/" target="_blank" rel="noopener">Read Book</a>
-                    <a href="https://github.com/vanhungtran/RforMS" target="_blank" rel="noopener">GitHub</a>
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/cliomicplot_book/master/docs/01-grammar-and-api_files/figure-html/ecology-raincloud-demo-1.png" alt="cliomicplot_book" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-book">Book</span><span class="lang">Quarto</span></div>
+                        <h2 class="mono">cliomicplot_book</h2>
+                        <p>Online handbook for clinical trial reporting, omics profiling, network figures, and multi-panel assembly with cliomicplot.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/cliomicplot_book/" target="_blank" rel="noopener">Read Book</a>
+                        <a href="https://github.com/vanhungtran/cliomicplot_book" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <article class="card" data-category="book">
-                <div>
-                    <div class="card-top"><span class="tag tag-book">Book</span><span class="lang">Quarto</span></div>
-                    <h2 class="mono">PDPKwithR</h2>
-                    <p>Quarto book on pharmacokinetic and pharmacodynamic (PK/PD) modeling in R.</p>
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/RforMS/master/cover.png" alt="RforMS cover" class="contain" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-book">Book</span><span class="lang">Quarto</span></div>
+                        <h2 class="mono">RforMS</h2>
+                        <p>Quarto book on mass spectrometry data analysis and proteomics workflows with R and Bioconductor.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/RforMS/" target="_blank" rel="noopener">Read Book</a>
+                        <a href="https://github.com/vanhungtran/RforMS" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
-                <div class="card-links">
-                    <a href="https://vanhungtran.github.io/PDPKwithR/" target="_blank" rel="noopener">Read Book</a>
-                    <a href="https://github.com/vanhungtran/PDPKwithR" target="_blank" rel="noopener">GitHub</a>
+            </article>
+
+            <article class="card" data-category="book">
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/PDPKwithR/master/_freeze/01-intro-pkpd/figure-html/unnamed-chunk-1-1.png" alt="PDPKwithR" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-book">Book</span><span class="lang">Quarto</span></div>
+                        <h2 class="mono">PDPKwithR</h2>
+                        <p>Quarto book on pharmacokinetic and pharmacodynamic (PK/PD) modeling in R.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/PDPKwithR/" target="_blank" rel="noopener">Read Book</a>
+                        <a href="https://github.com/vanhungtran/PDPKwithR" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <!-- R Packages -->
             <article class="card" data-category="r-package">
-                <div>
-                    <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
-                    <h2 class="mono">cliomicplot</h2>
-                    <p>Publication-ready clinical and multi-omics visualizations in R.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://vanhungtran.github.io/cliomicplot/" target="_blank" rel="noopener">Docs</a>
-                    <a href="https://github.com/vanhungtran/cliomicplot" target="_blank" rel="noopener">GitHub</a>
-                </div>
-            </article>
-
-            <article class="card" data-category="r-package">
-                <div>
-                    <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
-                    <h2 class="mono">themeset</h2>
-                    <p>Reusable ggplot2 theme sets: 49 themes, 14 with matching color and fill scales including journal palettes.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://vanhungtran.github.io/themeset/" target="_blank" rel="noopener">Docs</a>
-                    <a href="https://github.com/vanhungtran/themeset" target="_blank" rel="noopener">GitHub</a>
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/cliomicplot/master/docs/articles/case-study-atopic-dermatitis_files/figure-html/ad-composite-1.png" alt="cliomicplot" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
+                        <h2 class="mono">cliomicplot</h2>
+                        <p>Publication-ready clinical and multi-omics visualizations in R.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/cliomicplot/" target="_blank" rel="noopener">Docs</a>
+                        <a href="https://github.com/vanhungtran/cliomicplot" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <article class="card" data-category="r-package">
-                <div>
-                    <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
-                    <h2 class="mono">OlinkViz</h2>
-                    <p>Visualization toolkit for Olink NPX proteomics datasets.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://vanhungtran.github.io/OlinkViz/" target="_blank" rel="noopener">Docs</a>
-                    <a href="https://github.com/vanhungtran/OlinkViz" target="_blank" rel="noopener">GitHub</a>
-                </div>
-            </article>
-
-            <article class="card" data-category="r-package">
-                <div>
-                    <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
-                    <h2 class="mono">atcddd</h2>
-                    <p>Offline WHO Anatomical Therapeutic Chemical (ATC) classification and Defined Daily Dose (DDD) lookup in R.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://vanhungtran.github.io/atcddd/" target="_blank" rel="noopener">Docs</a>
-                    <a href="https://github.com/vanhungtran/atcddd" target="_blank" rel="noopener">GitHub</a>
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/themeset/main/articles/figure-gallery_files/figure-gfm/composite-1.png" alt="themeset" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
+                        <h2 class="mono">themeset</h2>
+                        <p>49 reusable ggplot2 theme sets, 14 with matching journal color and fill scales.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/themeset/" target="_blank" rel="noopener">Docs</a>
+                        <a href="https://github.com/vanhungtran/themeset" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <article class="card" data-category="r-package">
-                <div>
-                    <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
-                    <h2 class="mono">aucmat</h2>
-                    <p>Matrix ROC analysis for high-dimensional biomarkers with DeLong/bootstrap inference and multiplicity adjustment.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://vanhungtran.github.io/aucmat/" target="_blank" rel="noopener">Docs</a>
-                    <a href="https://github.com/vanhungtran/aucmat" target="_blank" rel="noopener">GitHub</a>
-                </div>
-            </article>
-
-            <article class="card" data-category="r-package">
-                <div>
-                    <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
-                    <h2 class="mono">coverage</h2>
-                    <p>Confidence interval methods and coverage evaluation for binomial proportions in R.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/coverage" target="_blank" rel="noopener">GitHub</a>
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/OlinkViz/main/man/figures/readme-heatmap.png" alt="OlinkViz" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
+                        <h2 class="mono">OlinkViz</h2>
+                        <p>Visualization toolkit for Olink NPX proteomics datasets.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/OlinkViz/" target="_blank" rel="noopener">Docs</a>
+                        <a href="https://github.com/vanhungtran/OlinkViz" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <article class="card" data-category="r-package">
-                <div>
-                    <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
-                    <h2 class="mono">latent_pathR</h2>
-                    <p>Latent variable pathway modeling and scoring in R.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/latent_pathR" target="_blank" rel="noopener">GitHub</a>
-                </div>
-            </article>
-
-            <article class="card" data-category="r-package">
-                <div>
-                    <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
-                    <h2 class="mono">repurp</h2>
-                    <p>Drug-target network analysis and drug repurposing workflows.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/repurp" target="_blank" rel="noopener">GitHub</a>
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/atcddd/master/docs/articles/atcddd_overview.png" alt="atcddd" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
+                        <h2 class="mono">atcddd</h2>
+                        <p>Offline WHO Anatomical Therapeutic Chemical (ATC) classification and Defined Daily Dose (DDD) lookup in R.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/atcddd/" target="_blank" rel="noopener">Docs</a>
+                        <a href="https://github.com/vanhungtran/atcddd" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <article class="card" data-category="r-package">
-                <div>
-                    <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
-                    <h2 class="mono">rcreg</h2>
-                    <p>Random coefficient regression models in R.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/rcreg" target="_blank" rel="noopener">GitHub</a>
-                </div>
-            </article>
-
-            <article class="card" data-category="r-package">
-                <div>
-                    <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
-                    <h2 class="mono">mestools</h2>
-                    <p>R package development and statistical workflow utilities.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/mestools" target="_blank" rel="noopener">GitHub</a>
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/aucmat/main/man/figures/logo.png" alt="aucmat logo" class="contain" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
+                        <h2 class="mono">aucmat</h2>
+                        <p>Matrix ROC analysis for high-dimensional biomarkers with DeLong/bootstrap inference and multiplicity adjustment.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/aucmat/" target="_blank" rel="noopener">Docs</a>
+                        <a href="https://github.com/vanhungtran/aucmat" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <article class="card" data-category="r-package">
-                <div>
-                    <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
-                    <h2 class="mono">RNAseqDataDownloader</h2>
-                    <p>R helper package for retrieving public RNA-seq datasets.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/RNAseqDataDownloader" target="_blank" rel="noopener">GitHub</a>
-                </div>
-            </article>
-
-            <article class="card" data-category="r-package">
-                <div>
-                    <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
-                    <h2 class="mono">FDAplus</h2>
-                    <p>R tools for exploring FDA novel drug approval records.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/FDAplus" target="_blank" rel="noopener">GitHub</a>
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/vanhungtran/main/assets/coverage.svg" alt="coverage" class="contain" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
+                        <h2 class="mono">coverage</h2>
+                        <p>Confidence interval methods and coverage evaluation for binomial proportions in R.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/coverage" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <article class="card" data-category="r-package">
-                <div>
-                    <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
-                    <h2 class="mono">cytometree</h2>
-                    <p>Binary tree algorithm for automatic gating in flow and mass cytometry analysis (fork).</p>
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/latent_pathR/main/vignettes/figures/01_gsva_spaghetti_th2.png" alt="latent_pathR" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
+                        <h2 class="mono">latent_pathR</h2>
+                        <p>Latent variable pathway modeling and scoring in R.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/latent_pathR" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/cytometree" target="_blank" rel="noopener">GitHub</a>
+            </article>
+
+            <article class="card" data-category="r-package">
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/repurp/master/man/figures/fig_ad_network.png" alt="repurp" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
+                        <h2 class="mono">repurp</h2>
+                        <p>Drug-target network analysis and drug repurposing workflows.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/repurp" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card" data-category="r-package">
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/rcreg/main/man/figures/README-example-1.png" alt="rcreg" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
+                        <h2 class="mono">rcreg</h2>
+                        <p>Random coefficient regression models in R.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/rcreg" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card" data-category="r-package">
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/mestools/master/olink_examples/forest_plot_multivariate_binary.png" alt="mestools" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
+                        <h2 class="mono">mestools</h2>
+                        <p>R package development and statistical workflow utilities.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/mestools" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card" data-category="r-package">
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/RNAseqDataDownloader/master/man/figures/logo.png" alt="RNAseqDataDownloader logo" class="contain" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
+                        <h2 class="mono">RNAseqDataDownloader</h2>
+                        <p>R helper package for retrieving public RNA-seq datasets.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/RNAseqDataDownloader" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card" data-category="r-package">
+                <div class="card-thumb"><img src="Post/FDAplus.png" alt="FDAplus" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
+                        <h2 class="mono">FDAplus</h2>
+                        <p>R tools for exploring FDA novel drug approval records.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/FDAplus" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card" data-category="r-package">
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag">R Package</span><span class="lang">R</span></div>
+                        <h2 class="mono">cytometree</h2>
+                        <p>Binary tree algorithm for automatic gating in flow and mass cytometry analysis (fork).</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/cytometree" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <!-- Omics & Research -->
             <article class="card" data-category="research">
-                <div>
-                    <div class="card-top"><span class="tag tag-research">Research</span><span class="lang">R</span></div>
-                    <h2>Atopic Dermatitis Meta-Transcriptomic</h2>
-                    <p>Cross-platform meta-transcriptomic analysis of atopic dermatitis datasets.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/Atopic-Dermatitis-Meta-Transcriptomic" target="_blank" rel="noopener">GitHub</a>
-                </div>
-            </article>
-
-            <article class="card" data-category="research">
-                <div>
-                    <div class="card-top"><span class="tag tag-research">Research</span><span class="lang">R / HTML</span></div>
-                    <h2 class="mono">CyTOFworkflow</h2>
-                    <p>Mass cytometry (CyTOF) preprocessing, clustering, and differential abundance workflow.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://vanhungtran.github.io/CyTOFworkflow/" target="_blank" rel="noopener">Site</a>
-                    <a href="https://github.com/vanhungtran/CyTOFworkflow" target="_blank" rel="noopener">GitHub</a>
+                <div class="card-thumb"><img src="Post/GEO_thumbnail.png" alt="AD Meta-Transcriptomic" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-research">Research</span><span class="lang">R</span></div>
+                        <h2>Atopic Dermatitis Meta-Transcriptomic</h2>
+                        <p>Cross-platform meta-transcriptomic analysis of atopic dermatitis datasets.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/Atopic-Dermatitis-Meta-Transcriptomic" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <article class="card" data-category="research">
-                <div>
-                    <div class="card-top"><span class="tag tag-research">Research</span><span class="lang">Python</span></div>
-                    <h2 class="mono">MsScope</h2>
-                    <p>Automated tracker for recent open-source mass spectrometry tools on GitHub.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/MsScope" target="_blank" rel="noopener">GitHub</a>
-                </div>
-            </article>
-
-            <article class="card" data-category="research">
-                <div>
-                    <div class="card-top"><span class="tag tag-research">Research</span><span class="lang">Python</span></div>
-                    <h2 class="mono">airflow-data-pipeline</h2>
-                    <p>Apache Airflow DAGs for orchestrating biomedical data processing pipelines.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/airflow-data-pipeline" target="_blank" rel="noopener">GitHub</a>
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/vanhungtran/main/assets/cytof.svg" alt="CyTOFworkflow" class="contain" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-research">Research</span><span class="lang">R / HTML</span></div>
+                        <h2 class="mono">CyTOFworkflow</h2>
+                        <p>Mass cytometry (CyTOF) preprocessing, clustering, and differential abundance workflow.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/CyTOFworkflow/" target="_blank" rel="noopener">Site</a>
+                        <a href="https://github.com/vanhungtran/CyTOFworkflow" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <article class="card" data-category="research">
-                <div>
-                    <div class="card-top"><span class="tag tag-research">Research</span><span class="lang">R</span></div>
-                    <h2 class="mono">nCorona2019</h2>
-                    <p>Epidemiological data exploration and modeling for COVID-19 in R.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/nCorona2019" target="_blank" rel="noopener">GitHub</a>
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/vanhungtran/main/assets/msscope.svg" alt="MsScope" class="contain" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-research">Research</span><span class="lang">Python</span></div>
+                        <h2 class="mono">MsScope</h2>
+                        <p>Automated tracker for recent open-source mass spectrometry tools on GitHub.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/MsScope" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <article class="card" data-category="research">
-                <div>
-                    <div class="card-top"><span class="tag tag-research">Research</span><span class="lang">R</span></div>
-                    <h2 class="mono">geo_epidemiology</h2>
-                    <p>Spatial epidemiology mapping and geographic visualization in R.</p>
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/vanhungtran/main/assets/airflow.svg" alt="airflow-data-pipeline" class="contain" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-research">Research</span><span class="lang">Python</span></div>
+                        <h2 class="mono">airflow-data-pipeline</h2>
+                        <p>Apache Airflow DAGs for orchestrating biomedical data processing pipelines.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/airflow-data-pipeline" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/geo_epidemiology" target="_blank" rel="noopener">GitHub</a>
+            </article>
+
+            <article class="card" data-category="research">
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-research">Research</span><span class="lang">R</span></div>
+                        <h2 class="mono">nCorona2019</h2>
+                        <p>Epidemiological data exploration and modeling for COVID-19 in R.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/nCorona2019" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card" data-category="research">
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-research">Research</span><span class="lang">R</span></div>
+                        <h2 class="mono">geo_epidemiology</h2>
+                        <p>Spatial epidemiology mapping and geographic visualization in R.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/geo_epidemiology" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <!-- Apps & Tools -->
             <article class="card" data-category="app">
-                <div>
-                    <div class="card-top"><span class="tag tag-app">Shiny App</span><span class="lang">R / Shiny</span></div>
-                    <h2>Feature Selection Studio (FSplus)</h2>
-                    <p>Interactive Shiny application for feature selection using Random Forest, Boruta, RFE, and statistical tests.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://vanhungtran.shinyapps.io/FSplus/" target="_blank" rel="noopener">Launch App</a>
-                </div>
-            </article>
-
-            <article class="card" data-category="app">
-                <div>
-                    <div class="card-top"><span class="tag tag-app">Web App</span><span class="lang">HTML / JS</span></div>
-                    <h2 class="mono">ShrinkageEstimation</h2>
-                    <p>Interactive learning platform for shrinkage estimators and penalized regression.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://vanhungtran.github.io/ShrinkageEstimation/" target="_blank" rel="noopener">Open</a>
-                    <a href="https://github.com/vanhungtran/ShrinkageEstimation" target="_blank" rel="noopener">GitHub</a>
+                <div class="card-thumb"><img src="Post/FS.png" alt="Feature Selection Studio" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-app">Shiny App</span><span class="lang">R / Shiny</span></div>
+                        <h2>Feature Selection Studio (FSplus)</h2>
+                        <p>Interactive Shiny application for feature selection using Random Forest, Boruta, RFE, and statistical tests.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.shinyapps.io/FSplus/" target="_blank" rel="noopener">Launch App</a>
+                    </div>
                 </div>
             </article>
 
             <article class="card" data-category="app">
-                <div>
-                    <div class="card-top"><span class="tag tag-app">Shiny App</span><span class="lang">R / Shiny</span></div>
-                    <h2 class="mono">survivalApp</h2>
-                    <p>Shiny interface for Kaplan-Meier curves, log-rank tests, and Cox proportional hazards models.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/survivalApp" target="_blank" rel="noopener">GitHub</a>
-                </div>
-            </article>
-
-            <article class="card" data-category="app">
-                <div>
-                    <div class="card-top"><span class="tag tag-app">Shiny App</span><span class="lang">R / Shiny</span></div>
-                    <h2 class="mono">WGCNAApp</h2>
-                    <p>Shiny interface for weighted gene co-expression network analysis (WGCNA).</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/WGCNAApp" target="_blank" rel="noopener">GitHub</a>
+                <div class="card-thumb"><img src="Post/shrinkage_Estimators.png" alt="ShrinkageEstimation" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-app">Web App</span><span class="lang">HTML / JS</span></div>
+                        <h2 class="mono">ShrinkageEstimation</h2>
+                        <p>Interactive learning platform for shrinkage estimators and penalized regression.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/ShrinkageEstimation/" target="_blank" rel="noopener">Open</a>
+                        <a href="https://github.com/vanhungtran/ShrinkageEstimation" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <article class="card" data-category="app">
-                <div>
-                    <div class="card-top"><span class="tag tag-app">DevOps</span><span class="lang">HTML</span></div>
-                    <h2 class="mono">CICD</h2>
-                    <p>Continuous integration and deployment templates for data science repositories.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://vanhungtran.github.io/CICD/" target="_blank" rel="noopener">Site</a>
-                    <a href="https://github.com/vanhungtran/CICD" target="_blank" rel="noopener">GitHub</a>
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/vanhungtran/main/assets/survivalapp.svg" alt="survivalApp" class="contain" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-app">Shiny App</span><span class="lang">R / Shiny</span></div>
+                        <h2 class="mono">survivalApp</h2>
+                        <p>Shiny interface for Kaplan-Meier curves, log-rank tests, and Cox proportional hazards models.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/survivalApp" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <article class="card" data-category="app">
-                <div>
-                    <div class="card-top"><span class="tag tag-app">Dashboard</span><span class="lang">HTML</span></div>
-                    <h2>AD &amp; Psoriasis Genomic Dashboard</h2>
-                    <p>Static HTML dashboard comparing atopic dermatitis and psoriasis transcriptomic profiles.</p>
+                <div class="card-thumb"><img src="https://raw.githubusercontent.com/vanhungtran/vanhungtran/main/assets/wgcnaapp.svg" alt="WGCNAApp" class="contain" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-app">Shiny App</span><span class="lang">R / Shiny</span></div>
+                        <h2 class="mono">WGCNAApp</h2>
+                        <p>Shiny interface for weighted gene co-expression network analysis (WGCNA).</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/WGCNAApp" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
-                <div class="card-links">
-                    <a href="Post/genomic-dashboard.html">Open Dashboard</a>
+            </article>
+
+            <article class="card" data-category="app">
+                <div class="card-thumb"><img src="Post/CICD.png" alt="CICD" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-app">DevOps</span><span class="lang">HTML</span></div>
+                        <h2 class="mono">CICD</h2>
+                        <p>Continuous integration and deployment templates for data science repositories.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://vanhungtran.github.io/CICD/" target="_blank" rel="noopener">Site</a>
+                        <a href="https://github.com/vanhungtran/CICD" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card" data-category="app">
+                <div class="card-thumb"><img src="Post/AD_Pso.png" alt="AD and Psoriasis Genomic Dashboard" loading="lazy"></div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-app">Dashboard</span><span class="lang">HTML</span></div>
+                        <h2>AD &amp; Psoriasis Genomic Dashboard</h2>
+                        <p>Static HTML dashboard comparing atopic dermatitis and psoriasis transcriptomic profiles.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="Post/genomic-dashboard.html">Open Dashboard</a>
+                    </div>
                 </div>
             </article>
 
             <!-- Notebooks -->
             <article class="card" data-category="notebook">
-                <div>
-                    <div class="card-top"><span class="tag tag-app">Notebook</span><span class="lang">Jupyter</span></div>
-                    <h2 class="mono">BLUP</h2>
-                    <p>Notebooks on Best Linear Unbiased Prediction (BLUP) and linear mixed models.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/BLUP" target="_blank" rel="noopener">GitHub</a>
-                </div>
-            </article>
-
-            <article class="card" data-category="notebook">
-                <div>
-                    <div class="card-top"><span class="tag tag-app">Notebook</span><span class="lang">Jupyter</span></div>
-                    <h2 class="mono">Bayesian-Analysis</h2>
-                    <p>Bayesian inference and probabilistic modeling notebooks.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/Bayesian-Analysis" target="_blank" rel="noopener">GitHub</a>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-app">Notebook</span><span class="lang">Jupyter</span></div>
+                        <h2 class="mono">BLUP</h2>
+                        <p>Notebooks on Best Linear Unbiased Prediction (BLUP) and linear mixed models.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/BLUP" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <article class="card" data-category="notebook">
-                <div>
-                    <div class="card-top"><span class="tag tag-app">Notebook</span><span class="lang">Jupyter</span></div>
-                    <h2 class="mono">machine-learning</h2>
-                    <p>Python machine learning notebooks and exploratory experiments.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/machine-learning" target="_blank" rel="noopener">GitHub</a>
-                </div>
-            </article>
-
-            <article class="card" data-category="notebook">
-                <div>
-                    <div class="card-top"><span class="tag tag-app">Notebook</span><span class="lang">Jupyter</span></div>
-                    <h2 class="mono">My-work</h2>
-                    <p>Collection of applied statistics and machine learning notebooks.</p>
-                </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/My-work" target="_blank" rel="noopener">GitHub</a>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-app">Notebook</span><span class="lang">Jupyter</span></div>
+                        <h2 class="mono">Bayesian-Analysis</h2>
+                        <p>Bayesian inference and probabilistic modeling notebooks.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/Bayesian-Analysis" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
 
             <article class="card" data-category="notebook">
-                <div>
-                    <div class="card-top"><span class="tag tag-app">Reference</span><span class="lang">Data</span></div>
-                    <h2 class="mono">opendata</h2>
-                    <p>Curated list of public datasets for statistical and biomedical analysis.</p>
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-app">Notebook</span><span class="lang">Jupyter</span></div>
+                        <h2 class="mono">machine-learning</h2>
+                        <p>Python machine learning notebooks and exploratory experiments.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/machine-learning" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
-                <div class="card-links">
-                    <a href="https://github.com/vanhungtran/opendata" target="_blank" rel="noopener">GitHub</a>
+            </article>
+
+            <article class="card" data-category="notebook">
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-app">Notebook</span><span class="lang">Jupyter</span></div>
+                        <h2 class="mono">My-work</h2>
+                        <p>Collection of applied statistics and machine learning notebooks.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/My-work" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card" data-category="notebook">
+                <div class="card-body">
+                    <div>
+                        <div class="card-top"><span class="tag tag-app">Reference</span><span class="lang">Data</span></div>
+                        <h2 class="mono">opendata</h2>
+                        <p>Curated list of public datasets for statistical and biomedical analysis.</p>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/vanhungtran/opendata" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
             </article>
         </div>
     </main>
 
     <footer>
-        <div class="container">&copy; 2026 Lucas VHH TRAN</div>
+        <div class="container">&copy; 2026 Lucas V.H. Huynh TRAN</div>
     </footer>
 
     <script>
